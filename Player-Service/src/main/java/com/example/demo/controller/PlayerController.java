@@ -3,6 +3,8 @@ package com.example.demo.controller;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -29,13 +31,20 @@ public class PlayerController {
 	}
 	
 	@GetMapping("/fetchByTeamId/{id}")
-	public List<Player> getAllId(@PathVariable long id){
+	public List<Player> getAllId(@PathVariable String id){
 		return playerService.allId(id);
 	}
 	
-	@DeleteMapping("/delete101/{id}")
-	public void deletePlayer(@PathVariable Long id) {
-		playerService.deleteData(id);
-	}
+	@DeleteMapping("/delete101/{teamid}")
+    public ResponseEntity<String> deletePlayer(@PathVariable String teamid) {
+        boolean deleted = playerService.deleteData(teamid);
+
+        if (deleted) {
+            return ResponseEntity.ok("Players deleted successfully for team_id = " + teamid);
+        } else {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                                 .body("No players found for team_id = " + teamid);
+        }
+    }
 
 }

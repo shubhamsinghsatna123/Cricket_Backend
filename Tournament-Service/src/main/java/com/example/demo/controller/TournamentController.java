@@ -46,7 +46,7 @@ public class TournamentController {
 		return tournamentService.allData();
 	}
 	@GetMapping("/fetch/{id}")
-	public Tournament getData(@PathVariable Long id) {
+	public Tournament getData(@PathVariable String id) {
 		return tournamentService.allsingleData(id).get();
 	}
 	@GetMapping("/fetchmobile")

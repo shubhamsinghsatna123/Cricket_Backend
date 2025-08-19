@@ -83,8 +83,9 @@ public class UserService {
 	return li;
 	}
 
-	public void deleteTeam(Long mobile) {
-		userRepo.deleteByMobile(mobile); // or delete(entity)
+	public boolean deleteTeam(Long mobile) {
+        int deleted = userRepo.deleteByMobile(mobile);  // returns number of rows deleted
+        return deleted > 0;  // true if at least one row deleted
     }
 
 }

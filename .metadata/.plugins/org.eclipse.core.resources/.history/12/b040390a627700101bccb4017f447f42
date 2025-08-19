@@ -1,0 +1,25 @@
+@Entity
+@Table(name = "players")
+@Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
+public class Player {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    // Logical FK to Team Service
+    private Long teamId;
+
+    @Column(nullable = false)
+    private String name;
+
+    @Enumerated(EnumType.STRING)
+    private Role role;
+
+    private Integer jerseyNumber;
+    private String phone;
+
+    public enum Role {
+        BATSMAN, BOWLER, ALLROUNDER, WICKET_KEEPER
+    }
+}

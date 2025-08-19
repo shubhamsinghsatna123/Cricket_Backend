@@ -21,30 +21,42 @@ public class TeamService {
 	@Autowired
 	PlayerClient playerClient;
 	
+	
+	public String generateTeamId() {
+	    String prefix = "TM";
+	    int baseNumber = 1000;
+
+	    Team lastTeam = teamRepo.findTopByOrderByIdDesc(); // entity, not string
+	    if (lastTeam == null) {
+	        return prefix + (baseNumber + 1);
+	    }
+
+	    String lastId = lastTeam.getId(); // ✅ extract the ID string from entity
+	    try {
+	        int lastNumber = Integer.parseInt(lastId.replace(prefix, "").trim());
+	        return prefix + (lastNumber + 1);
+	    } catch (NumberFormatException e) {
+	        return prefix + (baseNumber + 1);
+	    }
+	}
+
 
 	public String addTeam(Team team) {
-//        boolean nameExists = teamRepo.existsByTournamentIdAndCaptainNameIgnoreCase(
-//                team.getTournamentId(),
-//                team.getCaptainName()
-//        );
-
         boolean phoneExists = teamRepo.existsByTournamentIdAndCaptainPhone(
+        		
                 team.getTournamentId(),
                 team.getCaptainPhone()
         );
-
-//        if (nameExists || phoneExists) {
-//            return "CAPTAIN_ALREADY_REGISTERED";
-//        }
+        
         if ( phoneExists) {
             return "CAPTAIN_ALREADY_REGISTERED";
         }
-
+        team.setId(generateTeamId());
         teamRepo.save(team);
         return "SUCCESS";
     }
-
-
+	
+	
 	public List<Team> allData() {
 		return teamRepo.findAll();
 	}
@@ -63,7 +75,7 @@ public class TeamService {
 	public void deletCaptain10(Long mobile) {
 		List<Team> a=teamRepo.findAllBycaptainPhone(mobile);
 		for(Team t:a) {
-			playerClient.delete1(t.getId());
+			playerClient.deleteAll1(t.getId());
 		}
 	    userClient.deleteCaptain(mobile);
 	    teamRepo.deleteByMobile(mobile);

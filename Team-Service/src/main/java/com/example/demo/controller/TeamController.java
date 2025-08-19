@@ -53,10 +53,6 @@ public class TeamController {
 	}
 	@DeleteMapping("/delete10")
 	public String delete1(@RequestParam Long mobile) {
-//		List<Team> allData = teamService.allData(mobile);
-//		for(Team team:allData) {
-//			playerClient.delete1(team.getId());
-//		}
 		teamService.deletCaptain10(mobile);
 		return "Done";
 	}

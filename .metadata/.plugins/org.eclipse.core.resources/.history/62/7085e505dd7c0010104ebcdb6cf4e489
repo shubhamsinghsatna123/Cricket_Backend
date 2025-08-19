@@ -1,0 +1,62 @@
+package com.example.demo.service;
+
+import java.util.List;
+import java.util.Optional;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.example.demo.entity.Tournament;
+import com.example.demo.repo.TournamentRepo;
+
+@Service
+public class TournamentService {
+	
+	@Autowired
+	TournamentRepo tournamentRepo;
+	
+	
+	 public String generateTournamentId() {
+	        String prefix = "TRN";
+	        int baseNumber = 1000;
+
+	        // Fetch the latest Tournament ID from DB (descending order)
+	        String lastId = tournamentRepo.findLastTournamentId();
+
+	        if (lastId == null) {
+	            // First record
+	            return prefix + (baseNumber + 1);
+	        }
+
+	        try {
+	            int lastNumber = Integer.parseInt(lastId.replace(prefix, "").trim());
+	            return prefix + (lastNumber + 1);
+	        } catch (NumberFormatException e) {
+	            // If parsing fails, start fresh
+	            return prefix + (baseNumber + 1);
+	        }
+	    }
+
+	    public Tournament addData(Tournament tournament) {
+	        // Auto-generate ID before saving
+	        String newTournamentId = generateTournamentId();
+	        tournament.setId(newTournamentId);
+	        return tournamentRepo.save(tournament);
+	    }
+
+	public List<Tournament> allData() {
+		return	tournamentRepo.findAll();
+	}
+
+	public Optional<Tournament> allsingleData(Long id) {
+		return tournamentRepo.findById(id);
+	}
+
+	public List<Tournament> allMobileData(Long mobile) {
+	    return tournamentRepo.findAllByOrganizerPhone(mobile);
+	}
+
+	
+	
+
+}

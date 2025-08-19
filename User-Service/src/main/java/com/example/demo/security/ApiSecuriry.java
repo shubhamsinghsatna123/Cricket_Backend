@@ -14,6 +14,7 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
+//import com.example.demo.jwt.Filter2;
 import com.example.demo.jwt.JwtFilter;
 
 @Configuration
@@ -24,11 +25,15 @@ public class ApiSecuriry {
 
 	@Autowired
     private ApiService apiService;
+	
+//	@Autowired
+//	private Filter2 filter2;
 
     @Bean
      SecurityFilterChain chain(HttpSecurity http) throws Exception {
         return http
-                .csrf(csrf -> csrf.disable())
+                .csrf(c->c.disable())
+//                .cors()
                 .httpBasic(Customizer.withDefaults())
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth

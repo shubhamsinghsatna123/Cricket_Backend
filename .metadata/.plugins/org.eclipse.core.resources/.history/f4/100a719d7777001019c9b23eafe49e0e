@@ -1,0 +1,20 @@
+package com.example.demo.controller;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.example.demo.entity.Team;
+import com.example.demo.service.TeamService;
+
+@RestController
+public class TeamController {
+	
+	@Autowired
+	TeamService teamService;
+	
+	public void addTeam(@RequestBody Team  team) {
+		teamService.addteam(team);
+	}
+
+}

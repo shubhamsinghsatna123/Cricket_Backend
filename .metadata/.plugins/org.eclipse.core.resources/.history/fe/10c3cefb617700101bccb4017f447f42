@@ -1,0 +1,21 @@
+package com.example.demo.entity;
+@Entity
+@Table(name = "teams")
+@Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
+public class Team {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    // Only stores tournament ID, no relation
+    private Long tournamentId;
+
+    @Column(nullable = false)
+    private String name;
+
+    private String logoUrl;
+    private String city;
+    private String captainName;
+    private String captainPhone;
+}

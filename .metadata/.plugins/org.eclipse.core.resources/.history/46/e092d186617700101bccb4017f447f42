@@ -1,0 +1,22 @@
+package com.example.demo.entity;
+
+@Entity
+@Table(name = "tournaments")
+@Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
+public class Tournament {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false)
+    private String name;
+
+    private String description;
+    private String logoUrl;
+    private LocalDate startDate;
+    private LocalDate endDate;
+    private String organizerName;
+    private String organizerPhone;
+    private LocalDateTime createdAt;
+}

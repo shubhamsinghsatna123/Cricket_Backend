@@ -4,9 +4,11 @@ import java.util.List;
 import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.example.demo.entity.UserData;
 @Repository
@@ -19,8 +21,10 @@ public interface UserRepo extends JpaRepository<UserData, String> {
 	@Query(value = "SELECT * FROM SHUBHAM_CUSTOMER WHERE role = 'CAPTAIN'", nativeQuery = true)
 	List<UserData> findAllByRole_Captain();
 
-	@Query(value="DELETE FROM SHUBHAM_CUSTOMER u WHERE u.mobile = :mobile",nativeQuery = true)
-	void deleteByMobile(@Param("mobile") Long mobile);
+	@Modifying
+    @Transactional
+    @Query(value = "DELETE FROM SHUBHAM_CUSTOMER u WHERE u.mobile = :mobile", nativeQuery = true)
+    int deleteByMobile(@Param("mobile") Long mobile);
 
 
 
